@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Nisa'nın web tasarım çalışmaları ve projeleri. Tüm projelere tek sayfadan ulaşın.">
+  <title>Nisa'nın Proje Dünyası | Web Tasarım Çalışmalarım</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202c27;
+      --muted: #748078;
+      --paper: #f7f6f1;
+      --white: #fffefa;
+      --green: #315d4a;
+      --green-dark: #244536;
+      --line: #e8e8df;
+      --orange: #e58b60;
+      --shadow: 0 18px 50px rgba(38, 57, 46, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: .98rem;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green);
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 48px;
+      min-height: 360px;
+      padding: 58px 0 48px;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 17px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 23px;
+      height: 1px;
+      background: var(--orange);
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 17px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 6vw, 4.6rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.04;
+    }
+
+    h1 span { color: var(--green); }
+
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 27px;
+      color: #647068;
+      font-size: 1.04rem;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 17px;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .hero-link:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .hero-link span { font-size: 1.1rem; }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 235px;
+      place-items: center;
+    }
+
+    .art-orbit {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid #dfe4d9;
+      border-radius: 50%;
+    }
+
+    .art-orbit::before, .art-orbit::after {
+      position: absolute;
+      border: 1px solid #e8dfd4;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .art-orbit::before { inset: 20px -17px; transform: rotate(-32deg); }
+    .art-orbit::after { inset: -14px 28px; transform: rotate(38deg); }
+
+    .art-card {
+      position: relative;
+      display: flex;
+      width: 175px;
+      height: 205px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 18px;
+      background: #e8eee4;
+      box-shadow: var(--shadow);
+      transform: rotate(5deg);
+    }
+
+    .art-card:nth-child(2) {
+      position: absolute;
+      width: 158px;
+      height: 181px;
+      padding: 16px;
+      background: #f1e5d9;
+      transform: translate(-75px, 16px) rotate(-10deg);
+    }
+
+    .art-symbol { font-size: 2rem; }
+
+    .art-caption {
+      color: var(--green-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .art-caption small {
+      display: block;
+      margin-top: 7px;
+      color: #78847b;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: .63rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0 0 54px;
+      padding: 19px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .stat + .stat { border-left: 1px solid var(--line); }
+
+    .stat strong {
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+    }
+
+    .projects-section { padding-bottom: 75px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 23px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 9px; }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    .project-count {
+      padding-bottom: 5px;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-button {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #667168;
+      cursor: pointer;
+      font: inherit;
+      font-size: .81rem;
+      transition: all .18s ease;
+    }
+
+    .filter-button:hover, .filter-button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .search {
+      width: min(235px, 100%);
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .84rem;
+    }
+
+    .search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(49,93,74,.1); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 213px;
+      flex-direction: column;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 4px 15px rgba(38, 57, 46, .025);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd6cc;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 19px;
+    }
+
+    .project-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf2eb;
+      font-size: 1.35rem;
+    }
+
+    .project-card[data-category="design"] .project-icon { background: #f7eee7; }
+    .project-card[data-category="learning"] .project-icon { background: #edf0f7; }
+
+    .category-label {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #f1f3ee;
+      color: #647168;
+      font-size: .67rem;
+      font-weight: 650;
+    }
+
+    .project-card h3 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+      font-weight: 720;
+      letter-spacing: -.02em;
+    }
+
+    .project-card p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: flex-start;
+      margin-top: auto;
+      color: var(--green);
+      font-size: .81rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .project-link span { transition: transform .18s ease; }
+    .project-link:hover span { transform: translate(3px, -2px); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 30px;
+      border: 1px dashed #cbd4cb;
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .site-footer {
+      padding: 23px 0 29px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-inner strong { color: var(--green); }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr .55fr; gap: 16px; }
+      .hero-art { transform: scale(.8); transform-origin: center right; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell { width: min(100% - 32px, 420px); }
+      .site-header { min-height: 70px; }
+      .header-note { max-width: 115px; font-size: .75rem; text-align: right; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 47px 0 26px; }
+      h1 { font-size: clamp(2.65rem, 13vw, 3.65rem); }
+      .hero-copy { font-size: .95rem; }
+      .hero-art { display: none; }
+      .stats { margin-bottom: 42px; }
+      .stat { flex-direction: column; gap: 0; font-size: .7rem; text-align: center; }
+      .stat strong { font-size: 1.35rem; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 195px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Nisa'nın Proje Dünyası ana sayfa">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Nisa'nın Proje Dünyası</span>
+      </a>
+      <span class="header-note">Web tasarım çalışmalarım</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Merhaba, ben Nisa</p>
+          <h1 id="page-title">Fikirlerimi <span>web'e</span> taşıyorum.</h1>
+          <p class="hero-copy">Derslerimde öğrendiklerimle hazırladığım web sitelerini bir araya getirdim. Projelerimi keşfedebilir, tek tıkla ziyaret edebilirsin.</p>
+          <a class="hero-link" href="#projeler">Projelerimi keşfet <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit"></div>
+          <div class="art-card">
+            <span class="art-symbol">✿</span>
+            <span class="art-caption">Bir fikir,<br>bir sayfa.<small>Web tasarım · 2026</small></span>
+          </div>
+          <div class="art-card">
+            <span class="art-symbol">✦</span>
+            <span class="art-caption">Merak et.<br>Üret.<small>Nisa'nın proje dosyası</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Proje özeti">
+        <div class="stat"><strong>12</strong><span>web projesi</span></div>
+        <div class="stat"><strong>03</strong><span>farklı kategori</span></div>
+        <div class="stat"><strong>01</strong><span>meraklı tasarımcı</span></div>
+      </section>
+
+      <section class="projects-section" id="projeler" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Çalışmalarım</p>
+            <h2 id="projects-title">Projelerime göz at</h2>
+          </div>
+          <span class="project-count" id="project-count" aria-live="polite">12 proje gösteriliyor</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Projeleri kategoriye göre filtrele">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+            <button class="filter-button" type="button" data-filter="personal" aria-pressed="false">Kişisel &amp; İçerik</button>
+            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Tanıtım &amp; Tasarım</button>
+            <button class="filter-button" type="button" data-filter="learning" aria-pressed="false">Eğitim &amp; Uygulama</button>
+          </div>
+          <label>
+            <span hidden>Projelerde ara</span>
+            <input class="search" id="project-search" type="search" placeholder="Projelerde ara..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-category="personal">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">✍️</span><span class="category-label">Kişisel &amp; İçerik</span></div>
+            <h3>Önemli Kelimeler</h3>
+            <p>Anlamlı ve dikkat çeken kelimeleri bir araya getiren içerik sayfası.</p>
+            <a class="project-link" href="https://nisakync06.github.io/onemlikelimeler.github.io/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="personal">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">👩🏻‍💻</span><span class="category-label">Kişisel &amp; İçerik</span></div>
+            <h3>Kişisel Portföy</h3>
+            <p>Kendimi ve çalışmalarımı tanıttığım kişisel portföy sayfam.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Kisiselportfoy/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="personal">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🔗</span><span class="category-label">Kişisel &amp; İçerik</span></div>
+            <h3>Linkler</h3>
+            <p>Bağlantıları düzenli ve kolay ulaşılır şekilde sunan bir sayfa.</p>
+            <a class="project-link" href="https://nisakync06.github.io/linkler/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="design">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">💐</span><span class="category-label">Tanıtım &amp; Tasarım</span></div>
+            <h3>Nisa Çiçek Evi</h3>
+            <p>Çiçek buketleri ve özel günler için hazırladığım butik mağaza tasarımı.</p>
+            <a class="project-link" href="https://nisakync06.github.io/nisacicekevi/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="design">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">☕</span><span class="category-label">Tanıtım &amp; Tasarım</span></div>
+            <h3>Kahve Köşesi Web</h3>
+            <p>Kahve severler için sıcak ve davetkâr bir web sitesi çalışması.</p>
+            <a class="project-link" href="https://nisakync06.github.io/kahvekosesiweb/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="design">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🎁</span><span class="category-label">Tanıtım &amp; Tasarım</span></div>
+            <h3>Ürün Tanıtım</h3>
+            <p>Bir ürünü öne çıkarmak için tasarladığım tanıtım sayfası.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Uruntanitim/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="design">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">☕</span><span class="category-label">Tanıtım &amp; Tasarım</span></div>
+            <h3>Kahve Köşesi</h3>
+            <p>Kahve temalı içerik ve görsellerle oluşturduğum başka bir web projesi.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Kahvekosesi/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="learning">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🏷️</span><span class="category-label">Eğitim &amp; Uygulama</span></div>
+            <h3>HTML Etiketleri</h3>
+            <p>HTML etiketlerini tanımak ve temel yapılarını öğrenmek için bir çalışma.</p>
+            <a class="project-link" href="https://nisakync06.github.io/htmltag/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="learning">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🎨</span><span class="category-label">Eğitim &amp; Uygulama</span></div>
+            <h3>CSS Nedir?</h3>
+            <p>CSS'in web sayfalarını biçimlendirmedeki rolünü anlatan sayfa.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Cssnedir/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="learning">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🦋</span><span class="category-label">Eğitim &amp; Uygulama</span></div>
+            <h3>Hayvanlar Âlemi</h3>
+            <p>Hayvanlar hakkında bilgiler sunan eğitici içerik projesi.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Hayvanlaralemi/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="learning">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🐈</span><span class="category-label">Eğitim &amp; Uygulama</span></div>
+            <h3>Sadece Kedi</h3>
+            <p>Kedileri ve onların sevimli dünyasını anlatan tematik site.</p>
+            <a class="project-link" href="https://nisakync06.github.io/sadecekedi/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card" data-category="learning">
+            <div class="card-top"><span class="project-icon" aria-hidden="true">🔢</span><span class="category-label">Eğitim &amp; Uygulama</span></div>
+            <h3>T.C. Kimlik No Kontrol</h3>
+            <p>T.C. kimlik numarası kontrolüne yönelik hazırladığım uygulama.</p>
+            <a class="project-link" href="https://nisakync06.github.io/Tckimliknokontrol/" target="_blank" rel="noopener noreferrer">Siteyi ziyaret et <span aria-hidden="true">↗</span></a>
+          </article>
+          <p class="empty-state" id="empty-state" hidden>Aramana uygun proje bulunamadı. Başka bir kelime deneyebilirsin.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>Nisa'nın Proje Dünyası</strong> · Web tasarım çalışmaları</span>
+        <span>Öğrenmeye, tasarlamaya ve üretmeye devam ✿</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const projectCards = document.querySelectorAll(".project-card");
+    const searchInput = document.querySelector("#project-search");
+    const projectCount = document.querySelector("#project-count");
+    const emptyState = document.querySelector("#empty-state");
+    let activeFilter = "all";
+
+    function updateProjects() {
+      const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+      let visibleCount = 0;
+
+      projectCards.forEach((card) => {
+        const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+        const matchesSearch = card.textContent.toLocaleLowerCase("tr-TR").includes(query);
+        const isVisible = matchesCategory && matchesSearch;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      projectCount.textContent = `${visibleCount} proje gösteriliyor`;
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        updateProjects();
+      });
+    });
+
+    searchInput.addEventListener("input", updateProjects);
+  </script>
+</body>
+</html>
